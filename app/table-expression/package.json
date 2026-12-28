@@ -23,6 +23,6 @@
   },
   "scripts": {
     "test:unit": "vitest run",
-    "compile": "tsc"
+    "compile": "lezer-generator src/expression.grammar --typeScript -o src/generated/parser && tsc"
   }
 }

@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --version && prettier --write src/ && eslint . --fix",
     "typecheck": "tsc -b tsconfig.json --noEmit",
-    "compile": "tsc -p tsconfig.build.json"
+    "generate:ast": "bazel build //lib/rust/parser/schema:generate && tsc -p parser-codegen/tsconfig.json --outDir parser-codegen/dist --module NodeNext --moduleResolution NodeNext && node parser-codegen/dist/index.js ../../bazel-bin/lib/rust/parser/schema/ast-schema.json src/ast/generated/ast.ts",
+    "compile": "corepack pnpm generate:ast && tsc -p tsconfig.build.json"
   },
   "exports": {
     "./ast": {
