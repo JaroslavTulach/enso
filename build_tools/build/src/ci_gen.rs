@@ -759,11 +759,18 @@ pub fn ide_packaging() -> Result<Workflow> {
 
     let engine_launcher = engine::EngineLauncher::Native;
     for target in PR_REQUIRED_TARGETS {
-        let backend_job = workflow.add(target, job::BuildBackend { engine_launcher });
+        let hosted_runner = runs_on(target.0, RunnerType::GitHubHosted);
+        let backend_job =
+            workflow.add_customized(target, job::BuildBackend { engine_launcher }, |job| {
+                job.runs_on = hosted_runner.clone()
+            });
         workflow.add_customized(target, job::PackageIde, |job| {
             job.needs.insert(backend_job.clone());
+            job.runs_on = hosted_runner.clone();
         });
-        workflow.add(target, job::GuiBuild);
+        workflow.add_customized(target, job::GuiBuild, |job| {
+            job.runs_on = hosted_runner;
+        });
     }
     Ok(workflow)
 }

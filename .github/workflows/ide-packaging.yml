@@ -18,8 +18,7 @@ jobs:
   enso-build-ci-gen-job-build-backend-linux-amd64:
     name: Build Backend (linux, amd64)
     runs-on:
-      - self-hosted
-      - Linux
+      - ubuntu-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
@@ -87,8 +86,7 @@ jobs:
   enso-build-ci-gen-job-build-backend-windows-amd64:
     name: Build Backend (windows, amd64)
     runs-on:
-      - self-hosted
-      - Windows
+      - windows-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
@@ -146,8 +144,7 @@ jobs:
   enso-build-ci-gen-job-gui-build-linux-amd64:
     name: GUI build (linux, amd64)
     runs-on:
-      - self-hosted
-      - Linux
+      - ubuntu-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
@@ -216,8 +213,7 @@ jobs:
   enso-build-ci-gen-job-gui-build-windows-amd64:
     name: GUI build (windows, amd64)
     runs-on:
-      - self-hosted
-      - Windows
+      - windows-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
@@ -283,8 +279,7 @@ jobs:
     needs:
       - enso-build-ci-gen-job-build-backend-linux-amd64
     runs-on:
-      - self-hosted
-      - Linux
+      - ubuntu-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
@@ -389,8 +384,7 @@ jobs:
     needs:
       - enso-build-ci-gen-job-build-backend-windows-amd64
     runs-on:
-      - self-hosted
-      - Windows
+      - windows-latest
     steps:
       - if: runner.os == 'Windows'
         name: Setup required bazel environment
