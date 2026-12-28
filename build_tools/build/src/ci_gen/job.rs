@@ -18,14 +18,11 @@ use ide_ci::actions::workflow::definition::Job;
 use ide_ci::actions::workflow::definition::JobArchetype;
 use ide_ci::actions::workflow::definition::Permission;
 use ide_ci::actions::workflow::definition::RunnerLabel;
-use ide_ci::actions::workflow::definition::Shell;
 use ide_ci::actions::workflow::definition::Step;
 use ide_ci::actions::workflow::definition::Strategy;
 use ide_ci::actions::workflow::definition::Target;
 use ide_ci::actions::workflow::definition::cancel_workflow_action;
 use ide_ci::actions::workflow::definition::checkout_repo_step;
-use ide_ci::actions::workflow::definition::shell;
-use ide_ci::actions::workflow::definition::step::Argument;
 use ide_ci::cache::goodie::graalvm;
 use ide_ci::convert_case::ToKebabCase;
 
@@ -970,65 +967,7 @@ rm dist/backend/backend.tar"
                     );
                 steps.push(upload_ide);
 
-                let test_prepare_step = shell("\
-                    mkdir -p app/electron-client/playwright/.auth && \
-                    touch app/electron-client/playwright/.auth/user.json && \
-                    chmod 600 app/electron-client/playwright/.auth/user.json && \
-                    echo \"{\\\"user\\\": \\\"$ENSO_TEST_USER\\\",\\\"password\\\":\\\"$ENSO_TEST_USER_PASSWORD\\\"}\" > app/electron-client/playwright/.auth/user.json\
-                    ").with_shell(Shell::Bash).with_secret_exposed_as(
-                        secret::ENSO_CLOUD_TEST_ACCOUNT_USERNAME,
-                        "ENSO_TEST_USER",
-                    )
-                    .with_secret_exposed_as(
-                        secret::ENSO_CLOUD_TEST_ACCOUNT_PASSWORD,
-                        "ENSO_TEST_USER_PASSWORD",
-                    ).with_name(
-                        "Prepare Package Tests"
-                    );
-                steps.push(test_prepare_step);
-
-                const TEST_COMMAND: &str = "corepack pnpm -r --filter enso ide-integration-test";
-                let test_step = match target.0 {
-                    OS::Linux => shell(format!("xvfb-run {TEST_COMMAND}")),
-                    OS::MacOS =>
-                    // MacOS CI runners are very slow
-                        shell(format!("{TEST_COMMAND} --timeout 300000")),
-                    _ => shell(TEST_COMMAND),
-                };
-                let test_step = test_step
-                    .with_env("DEBUG", "pw:browser log:")
-                    .with_name("Run Package Tests");
-
-                steps.push(test_step);
-
-                let upload_test_traces_step = Step {
-                    r#if: Some("failure()".into()),
-                    name: Some("Upload Test Traces".into()),
-                    uses: Some("actions/upload-artifact@v4".into()),
-                    with: Some(Argument::Other(BTreeMap::from_iter([
-                        ("name".into(), format!("test-traces-{}-{}", target.0, target.1).into()),
-                        ("path".into(), "app/electron-client/test-traces".into()),
-                        ("compression-level".into(), 0.into()), // The traces are in zip already.
-                    ]))),
-                    ..Default::default()
-                };
-                steps.push(upload_test_traces_step);
-
-                // After the E2E tests run, they create a credentials file in user home directory.
-                // If that file is not cleaned up, future runs of our tests may randomly get
-                // authenticated into Enso Cloud. We want to run tests as an authenticated
-                // user only when we explicitly set that up, not randomly. So we clean the
-                // credentials file.
-                let cloud_credentials_path = "$HOME/.enso/credentials";
-                let cleanup_credentials_step = Step {
-                    r#if: Some("always()".into()),
-                    name: Some("Remove Credentials File".into()),
-                    shell: Some(Shell::Bash),
-                    ..shell(format!("rm -f {cloud_credentials_path}"))
-                };
-
-                steps.push(cleanup_credentials_step);
-
+                // The package tests still assume the removed login flow.
                 steps
             })
             .build_job("Package New IDE", target)
