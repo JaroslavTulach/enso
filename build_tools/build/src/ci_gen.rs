@@ -768,9 +768,6 @@ pub fn ide_packaging() -> Result<Workflow> {
             job.needs.insert(backend_job.clone());
             job.runs_on = hosted_runner.clone();
         });
-        workflow.add_customized(target, job::GuiBuild, |job| {
-            job.runs_on = hosted_runner;
-        });
     }
     Ok(workflow)
 }
