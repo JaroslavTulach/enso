@@ -127,4 +127,18 @@ pub enum Version {
     VS2019,
     #[serde(rename = "2022")]
     VS2022,
+    /// Visual Studio 2026 reports product line version `18`.
+    #[serde(rename = "18", alias = "2026")]
+    VS2026,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Version;
+
+    #[test]
+    fn parses_visual_studio_2026_product_line_version() {
+        let version: Version = serde_json::from_str("\"18\"").unwrap();
+        assert_eq!(version, Version::VS2026);
+    }
 }
