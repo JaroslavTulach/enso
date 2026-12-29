@@ -105,6 +105,14 @@ pub fn setup_bazel() -> Step {
                 Value::String("1.x".to_string()),
             ),
             (
+                "disk-cache".to_string(),
+                Value::String("${{ github.workflow }}".to_string()),
+            ),
+            (
+                "repository-cache".to_string(),
+                Value::String("true".to_string()),
+            ),
+            (
                 "bazelrc".to_string(),
                 Value::String(
                     "build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header=\"authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}\"".to_string(),

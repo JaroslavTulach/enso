@@ -30,7 +30,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -45,7 +47,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -90,7 +94,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -105,7 +111,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -152,7 +160,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -167,7 +177,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -218,7 +230,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -233,7 +247,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -303,7 +319,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -318,7 +336,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -388,7 +408,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -403,7 +425,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -448,7 +472,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -463,7 +489,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -498,7 +526,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -513,7 +543,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -586,7 +618,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -601,7 +635,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -674,7 +710,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -689,7 +727,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -762,7 +802,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -777,7 +819,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -850,7 +894,9 @@ jobs:
         with:
           bazelisk-version: 1.x
           bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
           output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -865,7 +911,9 @@ jobs:
         with:
           node-version-file: .node-version
       - if: runner.os != 'Linux'
-        run: npm install -g corepack@0.31.0 && corepack --version
+        run: |-
+          corepack --version || npm install -g corepack@0.31.0
+          corepack --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
