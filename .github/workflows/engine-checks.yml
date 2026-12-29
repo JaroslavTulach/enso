@@ -50,7 +50,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -115,7 +116,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -182,7 +184,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -253,7 +256,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -343,7 +347,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -433,7 +438,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -498,7 +504,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -553,7 +560,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -646,7 +654,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -739,7 +748,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -832,7 +842,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:
@@ -925,7 +936,8 @@ jobs:
       - if: runner.os != 'Linux'
         run: |-
           corepack --version || npm install -g corepack@0.31.0
-          corepack --version
+          corepack enable pnpm
+          corepack pnpm --version
       - name: Build Script Setup
         run: ./run --help || (git clean -ffdx && ./run --help)
         env:

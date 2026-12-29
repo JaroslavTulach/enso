@@ -144,7 +144,8 @@ pub fn setup_corepack() -> Step {
     Step {
         run: Some(
             "corepack --version || npm install -g corepack@0.31.0
-corepack --version"
+corepack enable pnpm
+corepack pnpm --version"
                 .into(),
         ),
         r#if: Some(is_non_linux_runner()),
