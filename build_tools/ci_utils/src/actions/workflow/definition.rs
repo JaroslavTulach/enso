@@ -105,6 +105,10 @@ pub fn setup_bazel() -> Step {
                 Value::String("1.x".to_string()),
             ),
             (
+                "bazelisk-cache".to_string(),
+                Value::String("true".to_string()),
+            ),
+            (
                 "disk-cache".to_string(),
                 Value::String("${{ github.workflow }}".to_string()),
             ),

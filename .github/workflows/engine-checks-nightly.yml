@@ -23,14 +23,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -39,6 +31,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -88,14 +89,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -104,6 +97,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -152,14 +154,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -168,6 +162,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -216,14 +219,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -232,6 +227,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -282,14 +286,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -298,6 +294,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -352,14 +357,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -368,6 +365,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -442,14 +448,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -458,6 +456,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -531,14 +538,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -547,6 +546,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -620,14 +628,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -636,6 +636,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -709,14 +718,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -725,6 +726,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -775,14 +785,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -791,6 +793,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -868,14 +879,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -884,6 +887,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -960,14 +972,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -976,6 +980,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1052,14 +1065,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1068,6 +1073,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1145,14 +1159,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1161,6 +1167,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1237,14 +1252,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1253,6 +1260,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1329,14 +1345,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1345,6 +1353,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1421,14 +1438,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1437,6 +1446,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1513,14 +1531,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1529,6 +1539,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4
@@ -1605,14 +1624,6 @@ jobs:
         name: Setup required bazel environment
         run: "\n\"BAZEL_SH=C:\\Program Files\\Git\\bin\\bash.exe\" >> $env:GITHUB_ENV\n\"BAZEL_VC=C:\\BuildTools\\VC\" >> $env:GITHUB_ENV\n        "
         shell: pwsh
-      - name: Setup bazel environment
-        uses: bazel-contrib/setup-bazel@0.15.0
-        with:
-          bazelisk-version: 1.x
-          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
-          disk-cache: ${{ github.workflow }}
-          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
-          repository-cache: "true"
       - name: Expose Artifact API and context information.
         uses: actions/github-script@v7
         with:
@@ -1621,6 +1632,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           clean: false
+      - name: Setup bazel environment
+        uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: "true"
+          bazelisk-version: 1.x
+          bazelrc: build --remote_cache=grpcs://${{ vars.ENSO_BAZEL_CACHE_URI }} --remote_cache_header="authorization=Basic ${{ secrets.ENSO_BAZEL_CACHE_TOKEN }}"
+          disk-cache: ${{ github.workflow }}
+          output-base: ${{ runner.os == 'Windows' && 'c:/_bazel' || '' }}
+          repository-cache: "true"
       - if: runner.os == 'macOS'
         name: Setup nodejs version
         uses: actions/setup-node@v4

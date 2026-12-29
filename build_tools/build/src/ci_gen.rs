@@ -384,9 +384,9 @@ pub fn runs_on(os: OS, runner_type: RunnerType) -> Vec<RunnerLabel> {
 pub fn setup_script_steps(fetch_depth: Option<u32>) -> Vec<Step> {
     let mut ret = vec![
         setup_bazel_env(),
-        setup_bazel(),
         setup_artifact_api(),
         checkout_repo_step(fetch_depth),
+        setup_bazel(),
         setup_node(),
         setup_corepack(),
     ];
