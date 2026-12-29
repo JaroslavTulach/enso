@@ -5,9 +5,6 @@
   ],
   "version": "0.1.0",
   "type": "module",
-  "scripts": {
-    "compile": "corepack pnpm exec bazel build //app/rust-ffi:rust_ffi_dist && node scripts/write-dist.mjs"
-  },
   "main": "./dist/rust_ffi.js",
   "typings": "./dist/rust_ffi.d.ts"
 }

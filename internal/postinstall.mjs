@@ -8,7 +8,10 @@ const require = createRequire(import.meta.url)
 const bazelisk = require.resolve('@bazel/bazelisk/bazelisk.js')
 
 function run(args) {
-  const result = spawnSync(process.execPath, [bazelisk, ...args], { stdio: 'inherit' })
+  const result = spawnSync(process.execPath, [bazelisk, ...args], {
+    stdio: 'inherit',
+    env: { ...process.env, BUILD_WORKSPACE_DIRECTORY: process.cwd() },
+  })
   if (result.error) {
     console.error(result.error)
   }
