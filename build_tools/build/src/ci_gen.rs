@@ -945,7 +945,6 @@ fn benchmark_workflow(
                 .with_input(just_check_input_name, just_check_input)
                 .with_input(bench_name_input_name, bench_name_input),
         ),
-        schedule: vec![Schedule::new("0 0 * * *")?],
         ..default()
     };
     let mut workflow = Workflow { name: name.into(), on, ..default() };
