@@ -86,14 +86,14 @@ type Delimited_Format
         from_content_type = content_type.if_not_nothing <|
             encoding = content_type.encoding.if_nothing Encoding.default
             case content_type.base_type of
-                "text/csv" -> Delimited_Format.Delimited ',' encoding
-                "text/tab-separated-values" -> Delimited_Format.Delimited '\t' encoding
+                # "text/csv" -> Delimited_Format.Delimited ',' encoding
+                # "text/tab-separated-values" -> Delimited_Format.Delimited '\t' encoding
                 _ -> Nothing
         from_content_type.if_nothing <|
             case file.guess_extension of
-                ".csv" -> Delimited_Format.Delimited ','
-                ".tab" -> Delimited_Format.Delimited '\t'
-                ".tsv" -> Delimited_Format.Delimited '\t'
+                # ".csv" -> Delimited_Format.Delimited ','
+                # ".tab" -> Delimited_Format.Delimited '\t'
+                # ".tsv" -> Delimited_Format.Delimited '\t'
                 _ -> Nothing
 
     ## ---
