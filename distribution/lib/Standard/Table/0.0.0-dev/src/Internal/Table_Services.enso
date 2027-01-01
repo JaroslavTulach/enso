@@ -19,7 +19,8 @@ File_Format_SPI.from (that:Impl) =
     fixed = File_Format_SPI.new Fixed_Width_Format "fixed_width"
     yxdb = File_Format_SPI.new YXDB_Format "yxdb"
     edi = File_Format_SPI.new EDI_Format "edi"
-    excel+delim+fixed+yxdb+edi
+    # excel+delim+fixed+
+    yxdb+edi
 
 Return_As.SPI.from (that:Impl) =
     _ = that

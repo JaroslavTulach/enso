@@ -111,6 +111,14 @@ add_specs suite_builder =
             Test.with_clue "Append_To_Table (1st)" <| compare_table (read_table.take table.row_count) table
             Test.with_clue "Append_To_Table (2nd)" <| compare_table (read_table.drop table.row_count) table_2
 
+    suite_builder.group "File formats" group_builder->
+        group_builder.specify "should create a table from a CSV in a file" <|
+            file = (enso_project.data / "simple_empty.csv")
+            table = file.read # (..DuckDB_Table ..CSV)
+            table.get "a" . to_vector . should_equal [1, 4, 7, 10]
+            table.get "b" . to_vector . should_equal [2, Nothing, 8, 11]
+            table.get "c" . to_vector . should_equal [Nothing, 6, 9, 12]
+
 main filter=Nothing =
     suite = Test.build suite_builder->
         add_specs suite_builder
